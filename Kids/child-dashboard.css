@@ -150,11 +150,6 @@ body.child-dashboard {
     color: var(--kid-purple-darker);
 }
 
-/* Link inside the "no session" message gets a 44px tap area */
-.child-dashboard #session-empty a {
-    display: inline-block;
-    padding: var(--space-3) var(--space-1);
-}
 
 .child-dashboard #start-playtime {
     margin-bottom: var(--space-3);

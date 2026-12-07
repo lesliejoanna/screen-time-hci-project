@@ -25,11 +25,9 @@
             <h2 id="child-dashboard-heading" tabindex="-1">My Screen Time</h2>
             <p>Available Playtime: <span id="available-minutes">0</span> minutes</p>
             <p>Status: <span id="playtime-status">Locked</span></p>
-            <p id="countdown-display" class="hidden">Time Remaining: <span id="countdown">00:00</span></p>
+            <p id="countdown-display" class="hidden"><span id="countdown-label">Reward playtime left</span>: <span id="countdown">00:00</span></p>
             <button id="start-playtime" class="hidden">Start Playtime</button>
-            <p><span id="dashboard-time">No active session</span></p>
-            <p id="dashboard-status">Status: Locked</p>
-            <p id="session-empty">No session was received. Ask your parent to finish <a href="../Parents/setup.html">Setup</a> and choose “Deploy to Child Session” in this browser.</p>
+            <p id="session-schedule-note"></p>
         </section>
         <section id="child-session" class="hidden">
             <h2 id="child-profile">My Session</h2>
@@ -77,6 +75,7 @@
     </main>
 
     
+    <script src="../Javascripts/screen-time-status.js"></script>
     <script>
         const availableMinutes = document.getElementById("available-minutes");
         const playtimeStatus = document.getElementById("playtime-status");
@@ -87,53 +86,31 @@
         const appOptions = document.getElementById("app-options");
 
         function updateDashboard() {
-            const minutes = Number(localStorage.getItem("playtimeMinutes") || 0);
-            const appsUnlocked = localStorage.getItem("appsUnlocked") === "true";
-            const endTime = Number(localStorage.getItem("playtimeEndTime") || 0);
+            const status = ScreenTimeStatus.read();
+            availableMinutes.textContent = Number(status.minutes.toFixed(2));
+            playtimeStatus.textContent = status.label;
+            document.getElementById("session-schedule-note").textContent = status.scheduleNote;
+            appOptions.classList.toggle("hidden", !status.appsUnlocked);
+            rewardMessage.textContent = status.hasReward || status.playing
+                ? "Your parent approved a reward!" : "No rewards available yet.";
 
-            availableMinutes.textContent = minutes;
-            appOptions.classList.toggle("hidden", !appsUnlocked);
-
-            if (appsUnlocked || minutes > 0 || endTime > 0) {
-                rewardMessage.textContent = "Your parent approved a reward!";
-            } else {
-                rewardMessage.textContent = "No rewards available yet.";
-            }
-
-            if (endTime > 0) {
-                const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
-
-                if (remaining > 0) {
-                    const mins = Math.floor(remaining / 60);
-                    const secs = remaining % 60;
-
-                    countdown.textContent =
-                        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-
-                    countdownDisplay.classList.remove("hidden");
-                    startButton.classList.add("hidden");
-                    playtimeStatus.textContent = "Playing";
-                } else {
-                    localStorage.removeItem("playtimeEndTime");
-                    countdownDisplay.classList.add("hidden");
-                    playtimeStatus.textContent = "Playtime finished!";
-                    updateDashboard();
-                }
-            } else {
-                countdownDisplay.classList.add("hidden");
-                playtimeStatus.textContent = "Locked";
-                startButton.classList.toggle("hidden", minutes <= 0);
-            }
+            countdownDisplay.classList.toggle("hidden", !status.focused && !status.playing);
+            document.getElementById("countdown-label").textContent = status.focused
+                ? "Focused session time left" : "Reward playtime left";
+            countdown.textContent = ScreenTimeStatus.formatTime(status.secondsLeft);
+            startButton.classList.toggle("hidden", status.focused || status.playing || status.minutes <= 0);
         }
 
         startButton.addEventListener("click", () => {
-            const minutes = Number(localStorage.getItem("playtimeMinutes") || 0);
+            const { minutes, focused, playing } = ScreenTimeStatus.read();
 
-            if (minutes <= 0) {
+            if (focused || playing || minutes <= 0) {
                 return;
             }
 
-            const endTime = Date.now() + minutes * 60 * 1000;
+            const startsAt = Date.now();
+            const endTime = startsAt + minutes * 60000;
+            localStorage.setItem("playtimeStartTime", startsAt);
 
             localStorage.setItem("playtimeEndTime", endTime);
             localStorage.setItem("playtimeMinutes", "0");
@@ -148,7 +125,7 @@
 
     <script src="../Javascripts/routine-storage.js"></script>
     <script src="../Javascripts/child-routines.js"></script>
-    <script src="../Javascripts/child-session-controls.js?v=2"></script>
+    <script src="../Javascripts/child-session-controls.js?v=4"></script>
     <script src="../Javascripts/child-activity-tracker.js?v=2"></script>
     <script src="../Javascripts/sign-in-and-sign-out.js"></script>
 </body>

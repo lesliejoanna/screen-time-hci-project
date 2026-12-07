@@ -16,19 +16,11 @@ function updateChildStatus() {
 
     if (!statusBadge) return;
 
-    const activeReward = Number(localStorage.getItem("playtimeMinutes") || 0) > 0
-        || localStorage.getItem("appsUnlocked") === "true"
-        || Number(localStorage.getItem("playtimeEndTime") || 0) > Date.now();
-
-    if (activeReward) {
-        statusBadge.textContent = "Unlocked";
-        statusBadge.classList.remove("locked");
-        statusBadge.classList.add("unlocked");
-    } else {
-        statusBadge.textContent = "Locked";
-        statusBadge.classList.remove("unlocked");
-        statusBadge.classList.add("locked");
-    }
+    const status = ScreenTimeStatus.read();
+    statusBadge.textContent = status.label;
+    statusBadge.classList.toggle("locked", status.label === "Locked");
+    statusBadge.classList.toggle("unlocked", status.label !== "Locked");
+    document.getElementById("parent-session-schedule").textContent = status.scheduleNote;
 }
 
 if (grantRewardButton && rewardScreen) {
@@ -101,6 +93,7 @@ document.getElementById("reset-demo")?.addEventListener("click", () => {
         "playtimeMinutes",
         "appsUnlocked",
         "playtimeEndTime",
+        "playtimeStartTime",
         "screenTimeSetup",
         "screenTimeSession",
         "Routine Name", "savedRoutines",
@@ -143,3 +136,5 @@ if (nextButton && hoursScreen) {
 window.addEventListener("storage", updateChildStatus);
 window.addEventListener("focus", updateChildStatus);
 updateChildStatus();
+
+setInterval(updateChildStatus, 1000);

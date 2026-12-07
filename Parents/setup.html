@@ -46,10 +46,10 @@
             <div data-step="2" class="hidden">
                 <h2 tabindex="-1">Set active hours</h2>
                 <div class="setup-fields">
-                    <label>Daily start time <input id="session-start" type="time" value="15:00" required></label>
+                    <label>Scheduled start time <input id="session-start" type="time" value="15:00" required></label>
                     <label>Duration in minutes <input id="session-duration" type="number" min="1" max="180" value="30" required></label>
                 </div>
-                <p>Deployment starts the session immediately. The daily start time is saved with the profile.</p>
+                <p>The session starts the next time the selected local time occurs. If that time has passed today, it starts tomorrow.</p>
             </div>
             <div data-step="3" class="hidden">
                 <h2 tabindex="-1">Transition cues</h2>

@@ -45,7 +45,7 @@
     }
     function updateDashboard() {
         const secondsRemaining = session ? Math.max(0, Math.ceil((session.endsAt - Date.now()) / 1000)) : 0;
-        const isSessionActive = secondsRemaining > 0;
+        const isSessionActive = ScreenTimeStatus.sessionIsActive(session);
         const profile = session ? session.profile : {};
         updateSessionDetails(secondsRemaining, isSessionActive, profile);
         updateFocusSettings(isSessionActive, profile);
@@ -55,20 +55,11 @@
 
     function updateSessionDetails(secondsRemaining, isSessionActive, profile) {
         getElement('child-session').classList.toggle('hidden', !session);
-        getElement('session-empty').classList.toggle('hidden', !!session);
-        const minutes = Math.floor(secondsRemaining / 60);
-        const seconds = String(secondsRemaining % 60).padStart(2, '0');
-        if (session) {
-            getElement('dashboard-time').textContent = `Remaining time: ${minutes}:${seconds}`;
-        } else {
-            getElement('dashboard-time').textContent = 'No active session';
-        }
-        getElement('dashboard-status').textContent = isSessionActive ? 'Status: Session active' : 'Status: Locked';
         getElement('child-profile').textContent = profile['profile-name'] || 'My Session';
-        getElement('child-schedule').textContent = session ? `Daily schedule: ${profile['session-start']} · ${profile['session-duration']} minutes` : '';
+        getElement('child-schedule').textContent = session ? `Scheduled time: ${profile['session-start']} · ${profile['session-duration']} minutes` : '';
         getElement('child-wind-down').classList.toggle('hidden', !(isSessionActive && secondsRemaining <= 300 && profile['cue-visual']));
         let reminder = '';
-        if (!isSessionActive && session) {
+        if (session && Date.now() >= session.endsAt) {
             reminder = 'Session ended. Time for a break.';
         } else if (isSessionActive && secondsRemaining <= 120 && profile['cue-audio']) {
             reminder = 'Two minutes left. Finish your activity.';
@@ -114,7 +105,7 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.addEventListener('click', event => {
-            if (!session || Date.now() >= session.endsAt || session.profile[key] !== true) event.preventDefault();
+            if (!ScreenTimeStatus.sessionIsActive(session) || session.profile[key] !== true) event.preventDefault();
         });
         getElement('child-apps').append(link);
     });
@@ -147,7 +138,7 @@
             getElement('child-end-error').textContent = 'Incorrect parent PIN.';
             return;
         }
-        if (!session) return;
+        if (!ScreenTimeStatus.sessionIsActive(session)) return;
         const ended = { ...session, endsAt: Date.now() };
         try { localStorage.setItem('screenTimeSession', JSON.stringify(ended)); }
         catch { getElement('child-end-error').textContent = 'Could not save changes. Please try again.'; return; }
