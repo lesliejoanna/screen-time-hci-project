@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parent Dashboard - Screen Time Manager</title>
     <link rel="stylesheet" href="../../style.css">
-    <script src="../../Javascripts/accounts.js"></script>
+    <script src="../../Javascripts/account-storage.js"></script>
     <script>requireRole("parent");</script>
 </head>
 
@@ -25,8 +25,8 @@
     <main class="routines-page">
 
         <nav>
-            <button onclick="window.location.href='../controls.html'">Controls</button>
-            <button onclick="window.location.href='mainpage.html'">Routines</button>
+            <button onclick="window.location.href='../controls.html'">Dashboard</button>
+            <button onclick="window.location.href='mainpage.html'" aria-current="page">Routines</button>
             <button onclick="window.location.href='../setup.html'">Setup</button>
             <button type="button" data-logout>Log Out</button>
         </nav>
@@ -46,29 +46,19 @@
                         </tr>
 
                     </thead>
-                    <tbody id="routine-table-body">
-                        <!-- Routine rows will be dynamically added here, but for now let's hardcode some -->
-                        <tr>
-                            <td>Morning Routine</td>
-                            <td><button id="isitactive" class="routine-status-green">Active</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>After School</td>
-                            <td><button id="isitactive2" class="routine-status-red">Inactive</button></td>
-                        </tr>
-
-                    </tbody>
+                    <tbody id="routine-table-body"></tbody>
 
                 </table>
             </div>
-            <button class="create-routine-button" onclick="window.location.href='obligations.html'"> ➕Create Routine</button>   
+            <p id="routine-empty" role="status"></p>
+            <button id="create-routine" class="create-routine-button">+ Create New Routine</button>
 
         </section>
 
     </main>
-    <script src="../../Javascripts/daily_routines.js"></script>
-    <script src="../../Javascripts/login.js"></script>
+    <script src="../../Javascripts/routine-storage.js"></script>
+    <script src="../../Javascripts/routine-status.js"></script>
+    <script src="../../Javascripts/sign-in-and-sign-out.js"></script>
 </body>
 
 </html>

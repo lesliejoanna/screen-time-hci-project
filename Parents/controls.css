@@ -1,0 +1,98 @@
+/* Parent Controls panels */
+main > section {
+    min-height: 220px;
+    height: fit-content;
+}
+
+main > section h2 {
+    font-size: var(--font-size-xl);
+}
+
+main > section p {
+    line-height: var(--line-height-loose);
+    margin: var(--space-2) 0;
+}
+
+/* Action list: full-width buttons stacked as in the Figma */
+main > section > button {
+    display: flex;
+    width: 100%;
+    margin-bottom: var(--space-3);
+}
+
+main > section > button:last-child {
+    margin-bottom: 0;
+}
+
+#grant-reward::before,
+#grant-reward + button::before {
+    content: "+";
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+}
+
+/* Child status rows */
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-muted);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Shared badge styling */
+.status-badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Completed task */
+.status-badge.completed {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+/* Locked screen time */
+.status-badge.locked {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+/* Unlocked screen time */
+.status-badge.unlocked {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.child-activity-panel {
+    min-width: 0;
+}
+
+#child-activity-status {
+    color: var(--color-text-muted);
+}
+
+#child-activity-list {
+    max-height: var(--activity-list-height);
+    overflow-y: auto;
+    padding-left: var(--space-6);
+}
+
+#child-activity-list li {
+    margin-bottom: var(--space-4);
+    overflow-wrap: anywhere;
+}
+
+#child-activity-list time {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: var(--font-weight-bold);
+}

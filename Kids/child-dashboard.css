@@ -1,0 +1,179 @@
+
+/* ===== CHILD DASHBOARD: PLAYFUL DESIGN ===== */
+
+/* Kid page uses purple as its primary color, so shared buttons and focus rings follow it */
+body.child-dashboard {
+    --color-primary: var(--kid-purple);
+    --color-primary-hover: var(--kid-purple-dark);
+    --color-primary-active: var(--kid-purple-darker);
+    --color-primary-soft: var(--kid-purple-soft);
+    --color-focus: var(--kid-purple-bright);
+    background: var(--kid-bg);
+    color: var(--kid-text);
+    font-family: var(--font-family);
+}
+
+/* Colorful header */
+.child-dashboard header {
+    background: linear-gradient(110deg, var(--kid-purple-bright), var(--kid-header-end));
+}
+
+.child-dashboard header h1 {
+    color: var(--color-on-primary);
+}
+
+/* Sidebar navigation */
+.child-dashboard main > nav {
+    gap: var(--space-2);
+}
+
+/* Dashboard cards */
+.child-dashboard main > section {
+    min-width: 0;
+    min-height: 220px;
+    height: fit-content;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: var(--border-width) solid var(--kid-purple-soft);
+    box-shadow: var(--shadow-md);
+    font-size: var(--font-size-md);
+}
+
+.child-dashboard main > section h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Screen time */
+.child-dashboard main > section:first-of-type {
+    background: var(--kid-blue-soft);
+    border-color: var(--kid-blue-border);
+}
+
+.child-dashboard main > section:first-of-type h2 {
+    color: var(--kid-blue);
+}
+
+.child-dashboard #dashboard-time {
+    display: inline-block;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-heavy);
+    color: var(--kid-blue);
+}
+
+/* Task card */
+.child-dashboard main > section:nth-of-type(3) {
+    background: var(--kid-green-soft);
+    border-color: var(--kid-green-border);
+}
+
+.child-dashboard main > section:nth-of-type(3) h2 {
+    color: var(--kid-green);
+}
+
+/* Reward card */
+.child-dashboard main > section:last-of-type {
+    background: var(--kid-amber-soft);
+    border-color: var(--kid-amber-border);
+}
+
+.child-dashboard main > section:last-of-type h2 {
+    color: var(--kid-amber);
+}
+
+.child-dashboard #reward-message {
+    line-height: 1.6;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* App links (reward apps and session apps) as big tappable buttons */
+.child-dashboard .app-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.child-dashboard .app-choices a,
+.child-dashboard #child-apps a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target-size);
+    padding: var(--space-3) var(--space-5);
+    border: var(--border-width-thick) solid var(--kid-purple-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--kid-purple);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+}
+
+.child-dashboard .app-choices a:hover,
+.child-dashboard #child-apps a:hover {
+    background: var(--kid-purple-soft);
+    color: var(--kid-purple-darker);
+}
+
+
+.child-dashboard #start-playtime {
+    margin-bottom: var(--space-3);
+}
+
+/* Session controls */
+.child-dashboard #child-session button {
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-medium);
+    margin: 0 var(--space-2) var(--space-2) 0;
+}
+
+.child-dashboard #child-wind-down {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--kid-amber-soft);
+    color: var(--kid-amber);
+    font-weight: var(--font-weight-bold);
+}
+
+.child-dashboard #child-end-error {
+    color: var(--color-danger);
+}
+
+.child-dashboard #activity-notice {
+    grid-column: 2 / -1;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.child-dashboard main:has(> nav.hidden) #activity-notice {
+    grid-column: 1 / -1;
+}
+
+/* Keep hidden content hidden */
+.child-dashboard .hidden {
+    display: none;
+}
+
+/* Keyboard accessibility */
+.child-dashboard button:focus-visible,
+.child-dashboard a:focus-visible,
+.child-dashboard input:focus-visible {
+    outline: var(--focus-width) solid var(--kid-purple-bright);
+    outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .child-dashboard main > section {
+        padding: var(--space-5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .child-dashboard main > nav button {
+        transition: none;
+    }
+}

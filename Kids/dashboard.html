@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Child Dashboard - Screen Time Manager</title>
     <link rel="stylesheet" href="../style.css">
-    <script src="../Javascripts/accounts.js"></script>
+    <link rel="stylesheet" href="child-dashboard.css">
+    <script src="../Javascripts/account-storage.js"></script>
     <script>requireRole("child");</script>
 </head>
-<body>
+<body class="child-dashboard">
     <header>
         <h1>
             <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="3" width="22" height="15" rx="2" fill="#ffffff"/><rect x="3" y="5" width="18" height="11" fill="#0b2545"/><rect x="10" y="18" width="4" height="3" fill="#ffffff"/><rect x="6" y="20" width="12" height="2" rx="1" fill="#ffffff"/></svg>
@@ -17,15 +18,16 @@
     </header>
     <main>
         <nav>
-            <button>Dashboard</button>
-            <button>Routines</button>
+            <button id="child-dashboard-tab" type="button" aria-current="page">Dashboard</button>
             <button type="button" data-logout>Log Out</button>
         </nav>
         <section>
-            <h2>My Screen Time</h2>
-            <p><span id="dashboard-time">No active session</span></p>
-            <p id="dashboard-status">Status: Locked</p>
-            <p id="session-empty">No session was received. Ask your parent to finish <a href="../Parents/setup.html">Setup</a> and choose “Deploy to Child Session” in this browser.</p>
+            <h2 id="child-dashboard-heading" tabindex="-1">My Screen Time</h2>
+            <p>Available Playtime: <span id="available-minutes">0</span> minutes</p>
+            <p>Status: <span id="playtime-status">Locked</span></p>
+            <p id="countdown-display" class="hidden"><span id="countdown-label">Reward playtime left</span>: <span id="countdown">00:00</span></p>
+            <button id="start-playtime" class="hidden">Start Playtime</button>
+            <p id="session-schedule-note"></p>
         </section>
         <section id="child-session" class="hidden">
             <h2 id="child-profile">My Session</h2>
@@ -45,8 +47,8 @@
             </div>
         </section>
         <section>
-            <h2>My Tasks</h2>
-            <p>Homework: Completed</p>
+            <h2 id="child-routines-heading" tabindex="-1">My Routines and Tasks</h2>
+            <div id="child-routines"></div>
             <p>Rewards Earned: See My Rewards below</p>
         </section>
         <section>
@@ -56,43 +58,75 @@
                 No rewards available yet.
             </p>
 
-            <div id="reward-content" class="hidden">
-                <p id="reward-description"></p>
+            <div id="app-options" class="hidden">
+                <h3>Choose an App</h3>
+                <p>Your parent has unlocked an app! Choose one to open:</p>
 
-                <a id="reward-link"
-                href="https://www.youtubekids.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hidden">
-                    Open YouTube Kids
-                </a>
+
+                <div class="app-choices">
+                    <a data-activity-app="YouTube Kids" href="https://www.youtubekids.com/" target="_blank" rel="noopener noreferrer">YouTube Kids</a>
+                    <a data-activity-app="Minecraft Classic" href="https://classic.minecraft.net/" target="_blank" rel="noopener noreferrer">Minecraft Classic</a>
+                    <a data-activity-app="Duolingo" href="https://www.duolingo.com/" target="_blank" rel="noopener noreferrer">Duolingo</a>
+                    <a data-activity-app="Coolmath Games" href="https://www.coolmathgames.com/" target="_blank" rel="noopener noreferrer">Coolmath Games</a>
+                </div>                
             </div>
         </section>
+        <p id="activity-notice">Dashboard departures and returns are recorded for your parent.</p>
     </main>
 
+    
+    <script src="../Javascripts/screen-time-status.js"></script>
     <script>
-        const savedReward = localStorage.getItem("childReward");
-
+        const availableMinutes = document.getElementById("available-minutes");
+        const playtimeStatus = document.getElementById("playtime-status");
+        const countdownDisplay = document.getElementById("countdown-display");
+        const countdown = document.getElementById("countdown");
+        const startButton = document.getElementById("start-playtime");
         const rewardMessage = document.getElementById("reward-message");
-        const rewardContent = document.getElementById("reward-content");
-        const rewardDescription = document.getElementById("reward-description");
-        const rewardLink = document.getElementById("reward-link");
+        const appOptions = document.getElementById("app-options");
 
-        if (savedReward) {
-            rewardMessage.textContent = "Your parent approved a reward!";
-            rewardContent.classList.remove("hidden");
+        function updateDashboard() {
+            const status = ScreenTimeStatus.read();
+            availableMinutes.textContent = Number(status.minutes.toFixed(2));
+            playtimeStatus.textContent = status.label;
+            document.getElementById("session-schedule-note").textContent = status.scheduleNote;
+            appOptions.classList.toggle("hidden", !status.appsUnlocked);
+            rewardMessage.textContent = status.hasReward || status.playing
+                ? "Your parent approved a reward!" : "No rewards available yet.";
 
-            if (savedReward === "Unlock app") {
-                rewardDescription.textContent = "YouTube Kids is now unlocked!";
-                rewardLink.classList.remove("hidden");
-            } else {
-                rewardDescription.textContent =
-                    `You received: ${savedReward}`;
-            }
+            countdownDisplay.classList.toggle("hidden", !status.focused && !status.playing);
+            document.getElementById("countdown-label").textContent = status.focused
+                ? "Focused session time left" : "Reward playtime left";
+            countdown.textContent = ScreenTimeStatus.formatTime(status.secondsLeft);
+            startButton.classList.toggle("hidden", status.focused || status.playing || status.minutes <= 0);
         }
+
+        startButton.addEventListener("click", () => {
+            const { minutes, focused, playing } = ScreenTimeStatus.read();
+
+            if (focused || playing || minutes <= 0) {
+                return;
+            }
+
+            const startsAt = Date.now();
+            const endTime = startsAt + minutes * 60000;
+            localStorage.setItem("playtimeStartTime", startsAt);
+
+            localStorage.setItem("playtimeEndTime", endTime);
+            localStorage.setItem("playtimeMinutes", "0");
+
+            updateDashboard();
+        });
+
+        updateDashboard();
+        setInterval(updateDashboard, 1000);
     </script>
 
-    <script src="../Javascripts/child-session.js"></script>
-    <script src="../Javascripts/login.js"></script>
+
+    <script src="../Javascripts/routine-storage.js"></script>
+    <script src="../Javascripts/child-routines.js"></script>
+    <script src="../Javascripts/child-session-controls.js?v=4"></script>
+    <script src="../Javascripts/child-activity-tracker.js?v=2"></script>
+    <script src="../Javascripts/sign-in-and-sign-out.js"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parent Dashboard - Screen Time Manager</title>
     <link rel="stylesheet" href="../style.css">
-    <script src="../Javascripts/accounts.js"></script>
+    <link rel="stylesheet" href="controls.css">
+    <script src="../Javascripts/account-storage.js"></script>
     <script>requireRole("parent");</script>
 </head>
 
@@ -19,7 +20,7 @@
     </header>
     <main>
         <nav>
-            <button onclick="window.location.href='controls.html'">Controls</button>
+            <button onclick="window.location.href='controls.html'" aria-current="page">Dashboard</button>
             <button onclick="window.location.href='Routines/mainpage.html'">Routines</button>
             <button onclick="window.location.href='setup.html'">Setup</button>
             <button type="button" data-logout>Log Out</button>
@@ -28,33 +29,54 @@
         <section>
             <h2>Parent Controls</h2>
             <button id="grant-reward">Grant Reward</button>
-            <button>Custom Reward</button>
+            <button type="button" aria-disabled="true" aria-label="Custom Reward, coming soon" data-tooltip="Coming soon">Custom Reward</button>
             <button id="reset-demo">Reset Demo</button>
         </section>
 
         <section>
             <h2>Child Status</h2>
-            <p>Homework: Completed</p>
-            <p>Status: Locked</p>
+
+ <div class="status-row">
+    <span>Homework</span>
+    <span class="status-badge completed">Completed</span>
+</div>
+
+<div class="status-row">
+    <span>Screen Time</span>
+    <span class="status-badge locked" id="child-lock-status">Locked</span>
+</div>
+<p id="parent-session-schedule"></p>
+
         </section>
-    </main>
+        <section class="child-activity-panel">
+            <h2>Child Dashboard Activity</h2>
+            <p>Records when the child dashboard loses focus or becomes hidden, and when the child returns. This includes opening allowed apps.</p>
+            <p>History is shared only within this browser and site. Closing or switching apps does not reveal which app was opened.</p>
+            <p id="child-activity-status" role="status"></p>
+            <ol id="child-activity-list"></ol>
+        </section>
 <div id="reward-screen" class="hidden">
-    <h2>Grant Privilege</h2>
-    <p>Select reward allowance</p>
+    <h2>Grant Reward</h2>
+    <p>Select a reward to grant to your child.</p>
 
     <div class="reward-options">
-        <button class="reward-option" data-reward="15 minutes">+15 mins play</button>
-        <button class="reward-option" data-reward="30 minutes">+30 mins play</button>
-        <button class="reward-option" data-reward="Unlock app">Unlock app</button>
+        <button class="reward-option" data-reward="15 minutes">15 Minutes of Playtime</button>
+        <button class="reward-option" data-reward="30 minutes">30 Minutes of Playtime</button>
+        <button class="reward-option" data-reward="Unlock app">Unlock an app</button>
     </div>
 
     <p>Verified: Homework checked by parent</p>
     <p id="selected-reward">No reward selected</p>
 
-    <button id="confirm-reward" disabled>Confirm</button>
-    <button id="back-dashboard">Back</button>
+    <div class="reward-actions">
+        <button id="back-dashboard">Cancel</button>
+        <button id="confirm-reward" disabled>Confirm Reward</button>
+    </div>
 </div>
-    <script src="../Javascripts/script.js"></script>
-    <script src="../Javascripts/login.js"></script>
+    </main>
+    <script src="../Javascripts/screen-time-status.js"></script>
+    <script src="../Javascripts/parent-reward-controls.js"></script>
+    <script src="../Javascripts/parent-activity-log.js?v=2"></script>
+    <script src="../Javascripts/sign-in-and-sign-out.js"></script>
 </body>
 </html>

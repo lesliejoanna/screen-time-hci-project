@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Setup - Screen Time Manager</title>
     <link rel="stylesheet" href="../style.css">
-    <script src="../Javascripts/accounts.js"></script>
+    <script src="../Javascripts/account-storage.js"></script>
     <script>requireRole("parent");</script>
 </head>
 
@@ -19,9 +19,9 @@
 
     <main class="setup-page">
         <nav>
-            <button onclick="window.location.href='controls.html'">Controls</button>
+            <button onclick="window.location.href='controls.html'">Dashboard</button>
             <button onclick="window.location.href='Routines/mainpage.html'">Routines</button>
-            <button onclick="window.location.href='setup.html'">Setup</button>
+            <button onclick="window.location.href='setup.html'" aria-current="page">Setup</button>
             <button type="button" data-logout>Log Out</button>
         </nav>
 
@@ -36,8 +36,16 @@
             <div data-step="1" class="hidden">
                 <h2 tabindex="-1">Allowed apps</h2>
                 <p>Choose the apps available on the child dashboard.</p>
+                <p class="setup-help">
+                    Recommended options are preselected.
+                    You can change them to suit your child's needs.
+                </p>
                 <div class="setup-fields">
-                    <label><input id="allow-duolingo" type="checkbox" checked> Duolingo (duolingo.com)</label>
+                    <label>
+                        <input id="allow-duolingo" type="checkbox" checked>
+                        Duolingo (duolingo.com)
+                        <span class="recommended-label">Recommended</span>
+                    </label>
                     <label><input id="allow-youtube" type="checkbox"> YouTube Kids</label>
                     <label><input id="allow-minecraft" type="checkbox"> Minecraft Classic (classic.minecraft.net)</label>
                     <label><input id="allow-coolmath" type="checkbox"> Coolmath Games (coolmathgames.com)</label>
@@ -46,24 +54,55 @@
             <div data-step="2" class="hidden">
                 <h2 tabindex="-1">Set active hours</h2>
                 <div class="setup-fields">
-                    <label>Daily start time <input id="session-start" type="time" value="15:00" required></label>
+                    <label>Scheduled start time <input id="session-start" type="time" value="15:00" required></label>
                     <label>Duration in minutes <input id="session-duration" type="number" min="1" max="180" value="30" required></label>
                 </div>
-                <p>Deployment starts the session immediately. The daily start time is saved with the profile.</p>
+                <p>The session starts the next time the selected local time occurs. If that time has passed today, it starts tomorrow.</p>
             </div>
             <div data-step="3" class="hidden">
-                <h2 tabindex="-1">Transition cues</h2>
-                <div class="setup-fields">
-                    <label><input id="cue-visual" type="checkbox" checked> Visual wind-down with 5 minutes remaining</label>
-                    <label><input id="cue-audio" type="checkbox" checked> Audio chime with 2 minutes remaining</label>
-                </div>
+                
+                <h2 tabindex="-1">Transition Cues</h2>
+
+<p class="setup-help">
+    Recommended options are preselected for new profiles.
+    You can change them at any time.
+</p>
+
+<div class="setup-fields">
+    <label>
+        <input id="cue-visual" type="checkbox" checked>
+        Visual wind-down with 5 minutes remaining
+        <span class="recommended-label">Recommended</span>
+    </label>
+
+    <label>
+        <input id="cue-audio" type="checkbox" checked>
+        Audio chime with 2 minutes remaining
+        <span class="recommended-label">Recommended</span>
+    </label>
+</div>
             </div>
             <div data-step="4" class="hidden">
-                <h2 tabindex="-1">Focus modes</h2>
-                <div class="setup-fields">
-                    <label><input id="focus-hide" type="checkbox" checked> Hide child dashboard navigation during the session</label>
-                    <label><input id="focus-motion" type="checkbox" checked> Reduce animations</label>
-                </div>
+                <h2 tabindex="-1">Focus Modes</h2>
+
+<p class="setup-help">
+    Recommended options are preselected for new profiles.
+    You can change them at any time.
+</p>
+
+<div class="setup-fields">
+    <label>
+        <input id="focus-hide" type="checkbox" checked>
+        Hide child dashboard navigation during the session
+        <span class="recommended-label">Recommended</span>
+    </label>
+
+    <label>
+        <input id="focus-motion" type="checkbox" checked>
+        Reduce animations
+        <span class="recommended-label">Recommended</span>
+    </label>
+</div>
             </div>
             <div data-step="5" class="hidden">
                 <h2 tabindex="-1">Ready to deploy</h2>
@@ -80,7 +119,7 @@
         </section>
     </main>
 
-    <script src="../Javascripts/setup.js"></script>
-    <script src="../Javascripts/login.js"></script>
+    <script src="../Javascripts/session-setup.js"></script>
+    <script src="../Javascripts/sign-in-and-sign-out.js"></script>
 </body>
 </html>

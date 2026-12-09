@@ -1,6 +1,6 @@
 const setup = (() => {
     if (window.location.hash === '#reset-demo') {
-        ['childReward', 'screenTimeSetup', 'screenTimeSession', 'Routine Name'].forEach(key => localStorage.removeItem(key));
+        ['childReward', 'screenTimeSetup', 'screenTimeSession', 'Routine Name', 'savedRoutines', 'childActivity'].forEach(key => localStorage.removeItem(key));
         window.location.replace('../Kids/dashboard.html#reset-demo');
         return;
     }
@@ -90,7 +90,12 @@ const setup = (() => {
     function startChildSession() {
         if (!getElement('profile-name').reportValidity()) return;
         const profile = collectSettings();
-        const session = { profile, endsAt: Date.now() + Number(profile['session-duration']) * 60000 };
+        const [hours, minutes] = profile['session-start'].split(':').map(Number);
+        const start = new Date();
+        start.setHours(hours, minutes, 0, 0);
+        if (start.getTime() < Date.now()) start.setDate(start.getDate() + 1);
+        const startsAt = start.getTime();
+        const session = { profile, startsAt, endsAt: startsAt + Number(profile['session-duration']) * 60000 };
         try {
             localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
             localStorage.setItem('screenTimeSession', JSON.stringify(session));
