@@ -10,7 +10,7 @@ body.child-dashboard {
     --color-focus: var(--kid-purple-bright);
     background: var(--kid-bg);
     color: var(--kid-text);
-    font-family: var(--kid-font-family);
+    font-family: var(--font-family);
 }
 
 /* Colorful header */
@@ -24,58 +24,24 @@ body.child-dashboard {
 
 /* Sidebar navigation */
 .child-dashboard main > nav {
-    gap: var(--space-3);
-}
-
-.child-dashboard main > nav button {
-    --btn-bg: var(--color-surface);
-    --btn-fg: var(--kid-purple);
-    --btn-border: var(--kid-purple-border);
-    --btn-bg-hover: var(--kid-purple-soft);
-    --btn-fg-hover: var(--kid-purple);
-    border-width: var(--border-width-thick);
-    border-radius: var(--radius-xl);
-    font-weight: var(--font-weight-bold);
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.child-dashboard main > nav button:hover {
-    transform: translateY(-2px);
-}
-
-.child-dashboard main > nav button[aria-current="page"] {
-    --btn-bg: var(--kid-purple-soft);
-    --btn-fg: var(--kid-purple-darker);
-    --btn-border: var(--kid-purple);
-}
-
-.child-dashboard main > nav button[aria-disabled="true"] {
-    --btn-bg: var(--color-disabled-bg);
-    --btn-fg: var(--color-disabled-text);
-    --btn-border: var(--color-disabled-bg);
-    --btn-bg-hover: var(--color-disabled-bg);
-    --btn-fg-hover: var(--color-disabled-text);
-}
-
-.child-dashboard main > nav button[aria-disabled="true"]:hover {
-    transform: none;
+    gap: var(--space-2);
 }
 
 /* Dashboard cards */
 .child-dashboard main > section {
     min-width: 0;
-    min-height: 240px;
+    min-height: 220px;
     height: fit-content;
-    padding: var(--space-7);
+    padding: var(--space-6);
     background: var(--color-surface);
-    border-radius: var(--radius-2xl);
-    border: var(--border-width-thick) solid var(--kid-purple-soft);
-    box-shadow: var(--kid-shadow);
-    font-size: var(--font-size-lg);
+    border-radius: var(--radius-lg);
+    border: var(--border-width) solid var(--kid-purple-soft);
+    box-shadow: var(--shadow-md);
+    font-size: var(--font-size-md);
 }
 
 .child-dashboard main > section h2 {
-    margin: 0 0 var(--space-5);
+    margin: 0 0 var(--space-4);
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
 }
@@ -157,8 +123,8 @@ body.child-dashboard {
 
 /* Session controls */
 .child-dashboard #child-session button {
-    border-radius: var(--radius-lg);
-    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-medium);
     margin: 0 var(--space-2) var(--space-2) 0;
 }
 

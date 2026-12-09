@@ -20,7 +20,7 @@
     </header>
     <main>
         <nav>
-            <button onclick="window.location.href='controls.html'" aria-current="page">Controls</button>
+            <button onclick="window.location.href='controls.html'" aria-current="page">Dashboard</button>
             <button onclick="window.location.href='Routines/mainpage.html'">Routines</button>
             <button onclick="window.location.href='setup.html'">Setup</button>
             <button type="button" data-logout>Log Out</button>
@@ -56,20 +56,22 @@
             <ol id="child-activity-list"></ol>
         </section>
 <div id="reward-screen" class="hidden">
-    <h2>Grant Privilege</h2>
-    <p>Select reward allowance</p>
+    <h2>Grant Reward</h2>
+    <p>Select a reward to grant to your child.</p>
 
     <div class="reward-options">
-        <button class="reward-option" data-reward="15 minutes">+15 mins play</button>
-        <button class="reward-option" data-reward="30 minutes">+30 mins play</button>
-        <button class="reward-option" data-reward="Unlock app">Unlock app</button>
+        <button class="reward-option" data-reward="15 minutes">15 Minutes of Playtime</button>
+        <button class="reward-option" data-reward="30 minutes">30 Minutes of Playtime</button>
+        <button class="reward-option" data-reward="Unlock app">Unlock an app</button>
     </div>
 
     <p>Verified: Homework checked by parent</p>
     <p id="selected-reward">No reward selected</p>
 
-    <button id="confirm-reward" disabled>Confirm</button>
-    <button id="back-dashboard">Back</button>
+    <div class="reward-actions">
+        <button id="back-dashboard">Cancel</button>
+        <button id="confirm-reward" disabled>Confirm Reward</button>
+    </div>
 </div>
     </main>
     <script src="../Javascripts/screen-time-status.js"></script>
