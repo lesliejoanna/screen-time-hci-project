@@ -27,6 +27,14 @@
 
         <section class="setup-panel">
             <p id="setup-progress" role="status"></p>
+            <ol id="setup-steps" class="setup-steps" aria-label="Setup steps">
+                <li><button type="button" data-goto-step="0"><span class="setup-step-number" aria-hidden="true">1</span> Parent PIN</button></li>
+                <li><button type="button" data-goto-step="1"><span class="setup-step-number" aria-hidden="true">2</span> Allowed apps</button></li>
+                <li><button type="button" data-goto-step="2"><span class="setup-step-number" aria-hidden="true">3</span> Active hours</button></li>
+                <li><button type="button" data-goto-step="3"><span class="setup-step-number" aria-hidden="true">4</span> Transition cues</button></li>
+                <li><button type="button" data-goto-step="4"><span class="setup-step-number" aria-hidden="true">5</span> Focus modes</button></li>
+                <li><button type="button" data-goto-step="5"><span class="setup-step-number" aria-hidden="true">6</span> Review &amp; deploy</button></li>
+            </ol>
             <div data-step="0">
                 <h2 tabindex="-1">Enter parent PIN</h2>
                 <p>Unlock setup to create a focused session. Prototype PIN: <strong>1234</strong></p>
@@ -107,7 +115,7 @@
             <div data-step="5" class="hidden">
                 <h2 tabindex="-1">Ready to deploy</h2>
                 <label>Profile name <input id="profile-name" value="Profile 1" maxlength="60" required></label>
-                <p>Deployment opens the child dashboard. Sign in with a child account to use the saved session.</p>
+                <p>Check the summary below. You'll be asked to confirm before the session is deployed.</p>
                 <dl id="profile-summary"></dl>
                 <p id="save-status" role="status"></p>
             </div>
@@ -116,6 +124,23 @@
                 <button id="setup-back" type="button">Back</button>
                 <button id="setup-next" type="button">Confirm PIN</button>
             </div>
+            <div id="deploy-success" class="deploy-success hidden">
+                <h2 id="deploy-success-title" tabindex="-1">Session deployed</h2>
+                <p id="deploy-success-message" role="status"></p>
+                <div class="setup-actions">
+                    <button id="deploy-back-to-controls" type="button">Back to Dashboard</button>
+                    <button id="deploy-go-sign-in" type="button">Go to child sign-in</button>
+                </div>
+            </div>
+            <dialog id="deploy-dialog" class="setup-dialog" role="dialog" aria-labelledby="deploy-dialog-title" aria-describedby="deploy-dialog-description">
+                <h2 id="deploy-dialog-title">Deploy this session?</h2>
+                <p id="deploy-dialog-description">The child dashboard will use these settings.</p>
+                <dl id="deploy-dialog-summary"></dl>
+                <div class="setup-actions">
+                    <button id="deploy-cancel" type="button" autofocus>Cancel</button>
+                    <button id="deploy-confirm" type="button">Deploy</button>
+                </div>
+            </dialog>
         </section>
     </main>
 

@@ -29,6 +29,7 @@
     --color-success-soft: #e3f5e9;
     --color-danger: #a11919;
     --color-danger-soft: #fbe3e3;
+    --color-overlay: rgba(26, 36, 51, 0.55);
 
     /* Kid dashboard (Swara's palette, used by Kids/child-dashboard.css) */
     --kid-bg: #f7f5ff;
@@ -265,6 +266,7 @@ section h2 {
 /* Primary actions */
 :where(#grant-reward, #confirm-reward, #login-submit, #signup-submit, #setup-next,
        #start-playtime, .create-routine-button, .sign-in-link,
+       #deploy-confirm, #deploy-go-sign-in,
        .routine-step-actions button:last-child) {
     --btn-bg: var(--color-primary);
     --btn-fg: var(--color-on-primary);
@@ -899,6 +901,100 @@ main.routine-step {
 .setup-panel dd {
     margin-left: 0;
     color: var(--color-text-muted);
+}
+
+/* Step navigation bar: all six steps, current one highlighted, unreached ones disabled */
+.setup-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.setup-steps button {
+    --btn-fg: var(--color-text);
+    --btn-border: var(--color-border-strong);
+    --btn-fg-hover: var(--color-text);
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.setup-steps button[aria-current="step"] {
+    --btn-bg: var(--color-primary-soft);
+    --btn-fg: var(--color-primary-active);
+    --btn-border: var(--color-primary);
+    --btn-bg-hover: var(--color-primary-soft);
+    --btn-fg-hover: var(--color-primary-active);
+    box-shadow: inset 0 calc(-1 * var(--accent-width)) 0 var(--color-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.setup-steps button:disabled {
+    --btn-bg: var(--color-disabled-bg);
+    --btn-fg: var(--color-disabled-text);
+    --btn-border: var(--color-disabled-bg);
+    --btn-bg-hover: var(--color-disabled-bg);
+    --btn-fg-hover: var(--color-disabled-text);
+}
+
+.setup-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--space-6);
+    height: var(--space-6);
+    border: var(--border-width-thick) solid currentColor;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Completed steps get a check mark, so the state isn't shown by color alone */
+.setup-steps .is-complete::after {
+    content: "\2713";
+    margin-left: auto;
+    font-weight: var(--font-weight-bold);
+}
+
+/* Success message after deploying */
+.deploy-success {
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-success);
+    border-radius: var(--radius-md);
+    background-color: var(--color-success-soft);
+}
+
+.deploy-success h2 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-success);
+}
+
+/* Deploy confirmation dialog */
+.setup-dialog {
+    width: min(var(--content-width), calc(100% - 2 * var(--space-4)));
+    max-width: none;
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    color: var(--color-text);
+}
+
+.setup-dialog::backdrop {
+    background-color: var(--color-overlay);
+}
+
+.setup-dialog h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-xl);
 }
 
 .setup-reduce-motion *,
