@@ -11,6 +11,51 @@ const nextButton = document.getElementById("next-button");
 const hoursScreen = document.getElementById("hours-screen");
 
 let selectedReward = null;
+
+// Save and display previously granted rewards.
+function readRewardHistory() {
+    return JSON.parse(localStorage.getItem("rewardHistory") || "[]");
+}
+
+function renderRewardHistory() {
+    const list = document.getElementById("reward-history-list");
+    const empty = document.getElementById("reward-history-empty");
+
+    if (!list || !empty) return;
+
+    const history = readRewardHistory();
+
+    list.replaceChildren();
+    empty.hidden = history.length > 0;
+
+    history.forEach(reward => {
+        const item = document.createElement("li");
+        const label = document.createElement("strong");
+        const time = document.createElement("time");
+
+        label.textContent = reward.name;
+        time.dateTime = reward.grantedAt;
+        time.textContent = new Date(reward.grantedAt).toLocaleString();
+
+        item.append(label, time);
+        list.appendChild(item);
+    });
+}
+
+function recordReward(reward) {
+    const history = readRewardHistory();
+
+    history.unshift({
+        name: reward === "Unlock app"
+            ? "App access unlocked"
+            : `Extra playtime: ${reward}`,
+        grantedAt: new Date().toISOString()
+    });
+
+    localStorage.setItem("rewardHistory", JSON.stringify(history));
+    renderRewardHistory();
+}
+
 function updateChildStatus() {
     const statusBadge = document.getElementById("child-lock-status");
 
@@ -82,6 +127,7 @@ if (confirmButton && rewardScreen) {
     rewardScreen.classList.add("hidden");
     setPanelsHidden(false);
 
+    recordReward(selectedReward);
     updateChildStatus();
     alert("Reward granted successfully!");
 });
@@ -97,10 +143,13 @@ document.getElementById("reset-demo")?.addEventListener("click", () => {
         "screenTimeSetup",
         "screenTimeSession",
         "Routine Name", "savedRoutines",
-        "childActivity"
+        "childActivity",
+        "rewardHistory"
     ].forEach(key => {
         localStorage.removeItem(key);
     });
+
+    renderRewardHistory();
 
     updateChildStatus();
     sessionStorage.removeItem("routineDraft");
@@ -138,3 +187,8 @@ window.addEventListener("focus", updateChildStatus);
 updateChildStatus();
 
 setInterval(updateChildStatus, 1000);
+
+renderRewardHistory();
+
+window.addEventListener("storage", renderRewardHistory);
+window.addEventListener("focus", renderRewardHistory);

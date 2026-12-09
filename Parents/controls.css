@@ -96,3 +96,34 @@ main > section > button:last-child {
     margin-bottom: var(--space-1);
     font-weight: var(--font-weight-bold);
 }
+
+/* Granted rewards history */
+.reward-history-panel {
+    min-width: 0;
+}
+
+#reward-history-empty {
+    color: var(--color-text-muted);
+}
+
+#reward-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: var(--activity-list-height);
+    overflow-y: auto;
+}
+
+#reward-history-list li {
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-muted);
+}
+
+#reward-history-list time {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
