@@ -12,11 +12,11 @@
                 const status = document.createElement('td');
                 const toggle = document.createElement('button');
                 const reward = document.createElement('td');
-                const modify = document.createElement('button');
+                const modify = document.createElement('td');
                 const edit = document.createElement('button');
                 const deleteButton = document.createElement('button');
                 deleteButton.textContent = 'Delete';
-                deleteButton.addEventListener('click', () => change(routine.id, item => RoutineStorage.delete(item)));
+                deleteButton.addEventListener('click', () => deleteRoutine(routine));
                 modify.append(edit, deleteButton);
                 name.textContent = `${routine.name} — ${routine.tasks.join(', ')}`;
                 toggle.textContent = routine.active ? 'Active' : 'Inactive';
@@ -35,15 +35,28 @@
                 }
                 edit.textContent = 'Edit';
                 edit.addEventListener('click', () => {
-                    sessionStorage.setItem('routineDraft', JSON.stringify(routine));
+                    RoutineStorage.saveDraft(routine);
                     window.location.href = 'obligations.html';
                 });
 
-                deleteButton.addEventListener('click', () => change(routine.id, item => RoutineStorage.delete(item)));
-                row.append(name, status, reward, edit, deleteButton);
+                row.append(name, status, reward, modify);
                 table.append(row);
             });
         } catch { document.getElementById('routine-empty').textContent = 'Could not load routines.'; }
+    }
+    function deleteRoutine(routine) {
+        if (!window.confirm(`Delete "${routine.name}"?`)) return;
+        try {
+            const parent = getCurrentUser();
+            if (parent?.role !== 'parent') return;
+            const routines = RoutineStorage.read().filter(
+                item => item.id !== routine.id || item.parentId !== parent.id
+            );
+            RoutineStorage.save(routines);
+            render();
+        } catch {
+            document.getElementById('routine-empty').textContent = 'Could not delete the routine.';
+        }
     }
     function change(id, update) {
         try {

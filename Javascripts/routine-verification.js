@@ -8,7 +8,9 @@
             RoutineStorage.saveDraft(draft);
         });
     });
-    document.getElementById('save-routine').addEventListener('click', () => {
+    const saveButton = document.getElementById('save-routine');
+    if (draft.id) saveButton.textContent = 'Save Changes';
+    saveButton.addEventListener('click', () => {
         const choice = document.querySelector('[name="verification"]:checked');
         if (!choice || !draft.name || !draft.childId || !draft.tasks?.length || !draft.rewards?.length || !(draft.minutes > 0)) {
             error.textContent = 'Complete the task and reward steps, then select a verification method.';
@@ -18,7 +20,24 @@
         if (!parent || parent.role !== 'parent') return;
         try {
             const routines = RoutineStorage.read();
-            routines.push({ ...draft, verification: choice.value, id: crypto.randomUUID(), parentId: parent.id, active: true, completed: false, pending: false });
+            const settings = {
+                name: draft.name,
+                childId: draft.childId,
+                tasks: draft.tasks,
+                rewards: draft.rewards,
+                minutes: draft.minutes,
+                verification: choice.value
+            };
+            if (draft.id) {
+                const index = routines.findIndex(item => item.id === draft.id && item.parentId === parent.id);
+                if (index === -1) {
+                    error.textContent = 'This routine is no longer available to edit.';
+                    return;
+                }
+                routines[index] = { ...routines[index], ...settings };
+            } else {
+                routines.push({ ...settings, id: crypto.randomUUID(), parentId: parent.id, active: true, completed: false, pending: false });
+            }
             RoutineStorage.save(routines);
             sessionStorage.removeItem('routineDraft');
             window.location.href = 'mainpage.html';
