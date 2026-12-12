@@ -35,54 +35,57 @@ The landing page introduces the website and links to Login. Login includes a lin
 
 ### Parent controls and rewards (simple task)
 
-1. Sign in as a parent and open **Controls**.
+1. Sign in as a parent and open **Dashboard** to reach Parent Controls.
 2. Select **Grant Reward**.
-3. Choose **+15 mins play**, **+30 mins play**, or **Unlock app**.
-4. Select **Confirm** to grant the reward, or **Back** to leave without confirming.
+3. Choose **15 Minutes of Playtime**, **30 Minutes of Playtime**, or **Unlock an app**.
+4. Select **Confirm Reward** to grant it, or **Cancel** to return to the dashboard without granting it. Check **Granted Rewards** for the reward type, minutes when applicable, and the timestamp.
 5. In the same browser and site, sign in as the child to view the reward.
 6. For minute rewards, select **Start Playtime** on the child dashboard to start the countdown. Additional minute grants increase the available playtime balance.
-7. **Unlock app** displays app choices on the child dashboard. It has no separate expiry timer; it is an app-access flag rather than an enforced unlimited-time allowance.
+7. **Unlock an app** shows app links in **My Rewards**. The unlock stays available until the demo is reset and has no expiration timer.
 
 ### Creating and completing routines (moderate task)
 
 1. Sign in as a parent, open **Routines**, and select **Create New Routine**.
 2. Enter a routine name, assign a registered child, and select at least one required task.
-3. Select **Next**, choose one or more reward apps, and enter an allowance from 1 to 180 whole minutes.
+3. Select **Next**, choose one reward app, and enter an allowance from 1 to 180 whole minutes.
 4. Select **Next** and choose **Parent PIN**, **Parent Sign-Off**, or **Honor System** as the verification method.
 5. Select **Save & Activate Routine** and confirm that the routine appears in the parent's list as Active.
 6. Sign in as the assigned child and check every completed task under **My Routines and Tasks**.
-7. Complete verification using the selected method: enter PIN **1234**, request parent sign-off, or mark complete using the honor system. For sign-off, the parent must select **Approve Completion** on their Routines page.
+7. Complete verification using the selected method. Enter PIN **1234** and select **Verify with Parent PIN**, choose **Request Parent Sign-Off** and have the parent select **Approve Completion** on the Routines page, or choose **Mark Complete (Honor System)**.
 8. After completion, open the earned app links and select **Collect Playtime Reward**, then **Start Playtime** to use the allowance.
 
-Create a child account first if none are available. Parents can toggle routines Active or Inactive. Saved routines remain after reloading; inactive routines are hidden from the child's active list. Each routine's playtime reward can be collected once, and completed routines do not automatically reset each day.
+Create a child account first if none are available. Saved routines persist across reloads. Parents can use the **Active/Inactive** button to pause or resume a routine. Inactive routines are hidden on the child dashboard.
+
+To change an existing routine, select **Edit**, update its settings, then select **Save Changes** on the verification step. To remove a routine, select **Delete** and confirm. The parent list shows the assigned reward app. Open **Edit** to review the allowance minutes. Each routine's playtime reward can be collected once.
 
 ### Focused session setup (complex task)
 
 1. Sign in as a parent and open **Setup**.
 2. Enter the demo parent PIN **1234** and select **Confirm PIN**.
-3. Choose any combination of YouTube Kids, Minecraft Classic, Coolmath Games, and Duolingo, then select **Next**.
-4. Enter a daily start time and a session duration from 1 to 180 whole minutes, then select **Next**.
-5. Choose whether to enable the five-minute visual wind-down reminder.
-6. Choose whether to enable the two-minute audio chime, then select **Next**.
-7. Choose whether to hide child navigation and reduce animations, then select **Next**.
-8. Enter a profile name and review the app choices, schedule, transition cues, and focus settings. Use **Back** if you need to change them.
-9. Select **Deploy to Child Session**. The session countdown starts immediately.
-10. Sign in as a child in the same browser and site to open the saved session. The countdown continues during sign-in.
-11. Check the remaining time and open one of the selected apps from the session panel.
-12. If you enabled the audio cue, select **Enable Audio Chime** on the child dashboard and ensure the browser tab and device are not muted.
-13. Return to the dashboard as the session approaches its end. The visual reminder appears at five minutes remaining if enabled; the audio chime and written reminder are triggered at two minutes if enabled.
-14. Let the countdown finish, or select **End Session Early**, enter PIN **1234**, and confirm. The session's app links are hidden when it ends.
-15. Sign in as a parent and open **Controls** to review timestamped app selections, departures, and returns under **Child Dashboard Activity**.
+3. Under **Allowed apps**, choose any combination of YouTube Kids, Minecraft Classic, Coolmath Games, and Duolingo, then select **Next**. Options labeled **Recommended** are preselected for new profiles and can be changed.
+4. Under **Set active hours**, enter a scheduled start time and a duration from 1 to 180 whole minutes. Select **Next**. For a quick demo, choose a local time a few minutes ahead so you can finish setup before it arrives.
+5. Under **Transition Cues**, choose whether to use the five-minute visual reminder and the two-minute audio cue. Select **Next**.
+6. Under **Focus Modes**, choose whether to hide child navigation and reduce animations, then select **Next**.
+7. Enter a profile name and review the summary. Use **Back** or the step bar to revisit a step you've reached.
+8. Select **Deploy to Child Session** to open the confirmation dialog. Review the profile, allowed apps, timing, and duration. Select **Deploy** to save the session or **Cancel** to return to the review.
+9. On **Session deployed**, check the scheduled start and duration. Select **Back to Dashboard** to stay in the parent view or **Go to child sign-in** and sign in as a child. You can also keep Parent Controls open in one tab and use a child account in a second tab.
+10. Before the scheduled start, both dashboards display **Session not started** and the start time. At the scheduled time, the status changes to **Focused session active** and the child dashboard shows the session countdown and selected app links.
 
-The daily start time is saved with the profile; it does not automatically launch a session at that time. The focused-session countdown is separate from reward playtime. App links are controlled only within the dashboard; external apps are not closed when the session ends.
+11. On the child dashboard, select **Enable Audio Chime** if you enabled the audio cue during Setup. Open any selected app from the session panel.
+12. Let the session end or select **End Session Early**, enter PIN **1234**, and select **Confirm End**.
+13. In the parent **Dashboard**, review app selections, departures, and returns under **Child Dashboard Activity**.
+
+Each deployment schedules one session at the next occurrence of the selected time on the device. If the time has already passed today, the session is scheduled for tomorrow. The session runs for its configured window even if the child dashboard is opened after the start.
 
 ### Child dashboard and session controls
 
-The child dashboard displays assigned routines, available reward playtime, unlocked reward apps, and any focused session. The session panel provides links to the apps selected during setup. Other earned rewards are shown separately.
+The child dashboard displays **My Screen Time**, **My Routines and Tasks**, and **My Rewards**. Both dashboards use the same access status. The child sees a single active countdown, labeled **Reward playtime left** or **Focused session time left**. During a focused session, **Start Playtime** is hidden. If a focused session interrupts a reward countdown, the unused reward time goes back to the playtime balance.
 
-Reloading the dashboard does not restart the countdown because it uses a saved end time. Enabled focus settings hide dashboard navigation and reduce animations. Select **Enable Audio Chime** to allow the optional audio cue, and ensure the tab and device are not muted. At five minutes remaining, the enabled visual reminder appears; at two minutes, the enabled audio cue and written reminder are triggered. Browser background throttling may delay reminders.
+Reloading the dashboard preserves the countdown because the app uses a saved end time. If selected during setup, focus settings hide navigation or reduce animations while the focused session is active.
 
-Select **End Session Early** and enter PIN **1234** to end the focused session. Session app links are hidden when it ends. Separate reward-app access is not revoked by ending a focused session.
+- **Wind-down cues.** The visual reminder appears at five minutes remaining if enabled. For the optional two-minute audio cue, select **Enable Audio Chime** on the child dashboard and keep the browser tab and device unmuted. The two-minute written reminder appears when the audio cue was selected during Setup. Browser background throttling may delay reminders.
+- **Ending a session.** Let the countdown finish or select **End Session Early**, enter PIN **1234**, and select **Confirm End**. Session app links are hidden when the session ends. Separate reward-app access stays available.
+- **Opening apps.** Select an available link to open the external site. That site may have its own sign-in, setup, or access requirements.
 
 ### Child dashboard activity
 
@@ -92,7 +95,15 @@ Activity updates between open tabs on the same browser profile and site. Parents
 
 ### Reset Demo
 
-**Reset Demo** on Parent Controls clears rewards, playtime balances and timers, setup profiles, child sessions, saved routines, activity history, and the current tab's routine draft. It resets reward selection while preserving registered accounts. Use it to prepare a new demonstration scenario.
+**Reset Demo** on Parent Controls clears rewards and grant history, playtime balances and timers, setup profiles, child sessions, saved routines, activity history, and the current tab's routine draft. It resets reward selection while preserving registered accounts. Use it to prepare a new demonstration scenario.
+
+## DP6 changes based on usability feedback
+
+- **Reward history and clearer selection (P3 #1, P6 #1).** Parents can review reward types, amounts, and timestamps under **Granted Rewards**. The routine reward picker now accepts one app, while focused-session Setup allows several. The grant form uses **Confirm Reward** and **Cancel** to make the outcome of each action clear.
+- **Routine management and allowance validation (TA, P3 #2, P6 #4).** The routine list shows the assigned app and provides **Edit**, **Delete**, and **Active/Inactive** controls. Editing updates the existing routine, and deletion requires confirmation. The allowance field enforces 1 to 180 whole minutes. To review the allowance, open **Edit**. The list currently shows the app name only.
+- **Session timing and status (TA, P3 #3, P12 #1, P16 #5).** Both dashboards now share the same access status and show the scheduled start while waiting. The child view shows one countdown for the current activity and hides **Start Playtime** during a focused session. An instant reward no longer triggers a prompt to deploy a session.
+- **Setup navigation and deployment feedback (P4 #6, P9 #6, P11 #3).** A step bar lets parents revisit steps they have reached. A confirmation dialog lets them review or cancel deployment. The result screen shows the scheduled start and gives parents a choice between returning to their dashboard and going to child sign-in. If saving fails, an error appears on the review step.
+- **Consistent controls and defaults (TA, P16 #1).** Parent and child screens share styling and navigation conventions. Setup labels its preselected choices **Recommended**, and the routine screens include numbered instructions and a consistent **Back to Routines** action.
 
 ## Implementation limitations
 
@@ -102,7 +113,7 @@ Activity updates between open tabs on the same browser profile and site. Parents
 - Password hashing, role checks, and the fixed demo PIN are not production security. Browser developer tools can modify or bypass this prototype's state.
 - App restrictions control dashboard links only. The website cannot block external sites, close tabs, or stop an external app when a timer ends.
 - Routine task choices are predefined; Add Custom Task is a placeholder. Custom Reward is also a placeholder.
-- Daily schedules are descriptive saved settings, not automatic recurring execution. Routine rewards are one-time per saved routine.
+- Each deployment schedules a single focused session. Routines and sessions do not repeat automatically. Routine rewards are one-time per saved routine.
 
 ## Local testing
 
